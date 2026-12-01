@@ -26,9 +26,9 @@ module pow_2#(
 );
 
 logic [15:0] frac_lut_data;
-logic [9:0] frac_lut_addr, frac_lut_addr_r; 
-logic [2:0] int_part, int_part_r;
-logic       sign_part, sign_part_r;
+logic [9:0]  frac_lut_addr, frac_lut_addr_r; 
+logic [2:0]  int_part, int_part_r;
+logic        sign_part, sign_part_r;
 
 logic frac_lut_addr_valid, frac_lut_addr_valid_r;
 

@@ -1,0 +1,59 @@
+[*]
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+[*] Sun Nov 29 06:00:12 2026
+[*]
+[dumpfile] "/Users/arel/Desktop/Projects/Programming/FPGA/modular_synth/src/synthesizer/sim/dds/dump.vcd"
+[dumpfile_mtime] "Sun Nov 29 05:59:30 2026"
+[dumpfile_size] 947686
+[savefile] "/Users/arel/Desktop/Projects/Programming/FPGA/modular_synth/src/synthesizer/sim/dds/dds.gtkw"
+[timestart] 0
+[size] 1333 600
+[pos] -1 -1
+*0.000000 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[treeopen] dds_tb.
+[sst_width] 255
+[signals_width] 226
+[sst_expanded] 1
+[sst_vpaned_height] 159
+@22
+dds_tb.u_dds.ADDR_W[31:0]
+dds_tb.u_dds.BIT_DEPTH[31:0]
+dds_tb.u_dds.DEFAULT_PHASE_INC[23:0]
+dds_tb.u_dds.FRAC_LUT_WIDTH[31:0]
+dds_tb.u_dds.PHASE_W[31:0]
+dds_tb.u_dds.TABLE_SIZE[31:0]
+dds_tb.u_dds.WAVE_SIZE[31:0]
+dds_tb.u_dds.WAVE_W[31:0]
+dds_tb.u_dds.addr[9:0]
+dds_tb.u_dds.base_mult_i[23:0]
+@28
+dds_tb.u_dds.base_mult_valid_i
+@22
+dds_tb.u_dds.base_phase_inc[47:0]
+dds_tb.u_dds.base_phase_mult_db[48:0]
+@28
+dds_tb.u_dds.base_phase_mult_valid
+dds_tb.u_dds.clk
+dds_tb.u_dds.fifo_full
+dds_tb.u_dds.freq_enc_down_latch
+dds_tb.u_dds.freq_enc_press_latch
+dds_tb.u_dds.freq_enc_up_latch
+dds_tb.u_dds.fs_pls
+dds_tb.u_dds.mult_valid_i
+@22
+dds_tb.u_dds.mult_x_base_result[47:0]
+@28
+dds_tb.u_dds.mult_x_base_valid
+@22
+dds_tb.u_dds.multiplier_i[23:0]
+dds_tb.u_dds.phase_acc[23:0]
+dds_tb.u_dds.phase_inc[23:0]
+dds_tb.u_dds.phase_inc_enc[23:0]
+@28
+dds_tb.u_dds.rst_n
+@22
+dds_tb.u_dds.wr_data[15:0]
+@28
+dds_tb.u_dds.wr_en
+[pattern_trace] 1
+[pattern_trace] 0

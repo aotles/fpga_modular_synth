@@ -12,37 +12,30 @@ module wavetable_synth #(
     parameter int BIT_DEPTH   = wavetable_pkg::BIT_DEPTH,
     parameter int TABLE_SIZE  = wavetable_pkg::TABLE_SIZE,
     parameter int WAVE_SIZE   = wavetable_pkg::WAVE_SIZE,
+    parameter int FRAC_LUT_WIDTH   = wavetable_pkg::FRAC_LUT_WIDTH,
     parameter int PHASE_W     = 24,
-    parameter logic LFO = 1'b0,
     parameter logic [PHASE_W-1:0] DEFAULT_PHASE_INC = 24'd157482
     //how this is calculated: DEFAULT_PHASE_INC = (FREQ_HZ * 2^PHASE_W) / SAMPLE_RATE
-    //e.g. DEFAULT_PHASE_INC = (440 * 2^24) / 46.875kHz
 ) (
     input  logic clk,
-    input  logic clk_fs, //46.875 kHz sampling pulse 
     input  logic rst_n,
 
+    input  logic fs_pls, //46.875 kHz sampling pulse
+    input  logic [PHASE_W-1:0] multiplier_i,
+    input  logic               mult_valid_i,
+    input  logic [PHASE_W-1:0] base_mult_i,
+    input  logic               base_mult_valid_i,
+
+    // fifo output signals
     output logic                 wr_en,
-    output logic [BIT_DEPTH-1:0] wr_data,
-    input  logic                 fifo_full, 
-
-    //FIFO input for controlling the oscillator frequency
-    input  logic                 fifo_empty,
-    input  logic [BIT_DEPTH-1:0] rd_data,
-    output logic                 rd_en,
-
-    //Freq Encoder input
-    input  logic freq_enc_up,
-    input  logic freq_enc_press,
-    input  logic freq_enc_down
+    input  logic                 fifo_full,
+    output logic [BIT_DEPTH-1:0] wr_data
 );
 
     localparam int ADDR_W = $clog2(TABLE_SIZE);
     localparam int WAVE_W = $clog2(WAVE_SIZE);
-    localparam logic [PHASE_W-1:0] ENC_INC = LFO ? 24'd10 : 24'd100;
     //todo make this an iput signal but for now, lock the phase increment to make a 440Hz tone
     //localparam int PHASE_INC = 24'd157482;
-    //localparam int WAVE_OFFSET = 3*WAVE_SIZE; // offset into the wave table sections
     
 
     // phase accumulator (DDS): advances the table address by a fraction of a
@@ -51,83 +44,57 @@ module wavetable_synth #(
 
     logic freq_enc_up_latch, freq_enc_press_latch, freq_enc_down_latch;
     logic [PHASE_W-1:0] phase_acc;
+    logic [PHASE_W-1:0] base_phase_inc;
+    logic                 base_phase_mult_valid;
+    logic [PHASE_W*2-1:0] mult_x_base_result;
+    logic                 mult_x_base_valid;
     logic [PHASE_W-1:0] phase_inc;
     logic [PHASE_W-1:0] phase_inc_enc;
-    logic [ADDR_W-1:0] wave_offset; // offset into the wave table sections
-    //TODO hook this up so there's an offset, so that we can index into all wave sections
-    wire  [ADDR_W-1:0] addr = phase_acc[PHASE_W-1 -: WAVE_W] + wave_offset; 
+    wire  [ADDR_W-1:0] addr = phase_acc[PHASE_W-1 -: WAVE_W]; 
 
-    logic fs_pls;
-    logic [1:0] fs_clk_dff;
-    //assign wr_en   = !fifo_full && fs_pls;
-    assign wr_en   = !fifo_full;
-
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            fs_pls <= 1'b0;
-            fs_clk_dff <= 1'b0;
-        end else begin
-            fs_clk_dff <= {fs_clk_dff[0], clk_fs};
-            fs_pls <= fs_clk_dff[1] & ~fs_clk_dff[0];
-        end
-    end
-
-    logic [BIT_DEPTH-1:0] rd_data_latch;
-    
-
+    // TODO hook up multiple pROMs so that we can index across different wave tables
     pROM #(
         .BIT_WIDTH(16),
         .RESET_MODE("SYNC"),
     `include "sine.svh"
     ) u_wavetable_rom (
         .CLK(clk),
-        .CE(wr_en),
+        .CE(1'b1),
         .OCE(1'b1),
         .RESET(!rst_n),
         .AD({addr, 4'b0}), //14 bit address
         .DO(wr_data) //32 bit DO
     );
 
+    // Process for calculating both base phase and the multiplied increment
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            phase_inc          <= '0;
+            base_phase_inc     <= '0; 
+        end else begin
+            if (base_mult_valid_i) begin
+                base_phase_inc <= 24'( (48'(base_mult_i * DEFAULT_PHASE_INC)) >> FRAC_LUT_WIDTH );
+            end
+            if (mult_valid_i) begin
+                phase_inc <= 24'( (48'(multiplier_i * base_phase_inc)) >> FRAC_LUT_WIDTH );
+            end
+
+        end
+    end
+
+    // process for calculating the new phase accumulator value and write enable signal
+    // technically we're writing the previous sample's value, and kicking off the next sample calculation
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             phase_acc <= '0;
-            phase_inc <= DEFAULT_PHASE_INC;     //Default to A 440Hz
-            phase_inc_enc <= '0;
-            wave_offset <= {ADDR_W{1'b0}}; // offset into the wave table sections
-            freq_enc_up_latch <= 1'b0;
-            freq_enc_press_latch <= 1'b0;
-            freq_enc_down_latch  <= 1'b0;
-            rd_data_latch        <= '0;
+            wr_en     <= 1'b0;
         end else begin
-            //rd_data_latch        <= '0;
-            if (freq_enc_up)
-                freq_enc_up_latch <= 1'b1;
-            if (freq_enc_press)
-                freq_enc_press_latch <= 1'b1;
-            if (freq_enc_down)
-                freq_enc_down_latch <= 1'b1;
-
-            rd_en <= 1'b0;
-            if (wr_en) begin
-                if (~fifo_empty) begin
-                    rd_en <= 1'b1;
-                    rd_data_latch <= rd_data;
-                end else begin
-                    rd_data_latch <= '0;
-                end
-                phase_acc <= phase_acc + (phase_inc + {6'h0, rd_data_latch, 2'h0});
-                if (freq_enc_up_latch) begin
-                    phase_inc <= phase_inc + ENC_INC; // example increment
-                    freq_enc_up_latch <= 1'b0;
-                end else if (freq_enc_down_latch) begin
-                    phase_inc <= phase_inc - ENC_INC; // example decrement
-                    freq_enc_down_latch <= 1'b0;
-                end else if (freq_enc_press_latch) begin
-                    //wave_offset <= wave_offset + WAVE_SIZE;
-                    freq_enc_press_latch <= 1'b0;
-                end else
-                    phase_inc <= phase_inc;
+            if (fs_pls & ~fifo_full) begin
+                wr_en <= 1'b1;
+            end else begin
+                wr_en <= 1'b0;
             end
+            phase_acc <= phase_acc + phase_inc;
         end
     end
 endmodule

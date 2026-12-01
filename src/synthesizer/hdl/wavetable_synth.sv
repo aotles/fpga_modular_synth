@@ -68,11 +68,10 @@ module wavetable_synth #(
     logic [BIT_DEPTH-1:0] rd_data_latch;
     
 
-`ifdef GOWIN_SYNTHESIS
     pROM #(
         .BIT_WIDTH(16),
         .RESET_MODE("SYNC"),
-`include "sine.svh"
+    `include "sine.svh"
     ) u_wavetable_rom (
         .CLK(clk),
         .CE(wr_en),
@@ -81,17 +80,6 @@ module wavetable_synth #(
         .AD({addr, 4'b0}), //14 bit address
         .DO(wr_data) //32 bit DO
     );
-
-`else
-    wavetable_rom u_wavetable_rom (
-        .clk(clk),
-        .rst(!rst_n),
-        .ce(wr_en),
-        .addr(addr),
-        .data(wr_data)
-    );
-`endif
-
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -135,13 +123,4 @@ module wavetable_synth #(
             end
         end
     end
-
-`ifdef DUMP_VCD
-    // parameters have no storage, so mirror them into wires the waveform viewer can trace
-    initial begin
-        $dumpfile("wave_table.vcd");
-        $dumpvars(0, wave_table);
-    end
-`endif
-
 endmodule
