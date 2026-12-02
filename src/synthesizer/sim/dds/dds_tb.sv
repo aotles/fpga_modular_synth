@@ -20,7 +20,7 @@ module dds_tb (
         .fs_pls(fs_pls)
     );
 
-    wavetable_synth u_dds (
+    dds u_dds (
         .clk(clk),
         .rst_n(rst_n),
         .fs_pls(fs_pls),

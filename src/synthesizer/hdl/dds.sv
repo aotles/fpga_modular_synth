@@ -8,7 +8,7 @@
 // Simple wave table oscillator: reads samples from a ROM and pushes each into a FIFO
 import wavetable_pkg::*;
 
-module wavetable_synth #(
+module dds #(
     parameter int BIT_DEPTH   = wavetable_pkg::BIT_DEPTH,
     parameter int TABLE_SIZE  = wavetable_pkg::TABLE_SIZE,
     parameter int WAVE_SIZE   = wavetable_pkg::WAVE_SIZE,
@@ -29,11 +29,12 @@ module wavetable_synth #(
     // fifo output signals
     output logic                 wr_en,
     input  logic                 fifo_full,
-    output logic [BIT_DEPTH-1:0] wr_data
+    output logic [BIT_DEPTH-1:0] wr_data          
 );
 
     localparam int ADDR_W = $clog2(TABLE_SIZE);
     localparam int WAVE_W = $clog2(WAVE_SIZE);
+    localparam logic [PHASE_W-1:0] MAX_PHASE_INC = 24'd8388429;
     //todo make this an iput signal but for now, lock the phase increment to make a 440Hz tone
     //localparam int PHASE_INC = 24'd157482;
     
@@ -43,11 +44,13 @@ module wavetable_synth #(
     // this is accomplished by having the phase accumulator be 24 bits and truncate down to the table address width (8 bits)
 
     logic freq_enc_up_latch, freq_enc_press_latch, freq_enc_down_latch;
-    logic [PHASE_W-1:0] phase_acc;
-    logic [PHASE_W-1:0] base_phase_inc;
+    logic [PHASE_W-1:0]   phase_acc;
+    logic [PHASE_W-1:0]   base_phase_inc;
+    logic                 base_phase_inc_update;
     logic                 base_phase_mult_valid;
     logic [PHASE_W*2-1:0] mult_x_base_result;
     logic                 mult_x_base_valid;
+    logic [PHASE_W*2-1:0] phase_inc_long;
     logic [PHASE_W-1:0] phase_inc;
     logic [PHASE_W-1:0] phase_inc_enc;
     wire  [ADDR_W-1:0] addr = phase_acc[PHASE_W-1 -: WAVE_W]; 
@@ -69,14 +72,25 @@ module wavetable_synth #(
     // Process for calculating both base phase and the multiplied increment
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            phase_inc          <= '0;
-            base_phase_inc     <= '0; 
+            phase_inc             <= '0;
+            phase_inc_long        <= '0;
+            base_phase_inc        <= '0; 
+            base_phase_inc_update <= 1'b0;
         end else begin
+            base_phase_inc_update <= 1'b0;
             if (base_mult_valid_i) begin
                 base_phase_inc <= 24'( (48'(base_mult_i * DEFAULT_PHASE_INC)) >> FRAC_LUT_WIDTH );
+                base_phase_inc_update <= 1'b1;
             end
-            if (mult_valid_i) begin
-                phase_inc <= 24'( (48'(multiplier_i * base_phase_inc)) >> FRAC_LUT_WIDTH );
+            //a little hacky, but we want the phase inc to recalculate whenever either value is updated
+            if (mult_valid_i || base_phase_inc_update) begin 
+                phase_inc_long <= (48'(multiplier_i * base_phase_inc)) >> FRAC_LUT_WIDTH;
+            end
+            
+            if ($unsigned(phase_inc_long) > MAX_PHASE_INC) begin
+                phase_inc <= MAX_PHASE_INC;
+            end else begin
+                phase_inc <= phase_inc_long[PHASE_W-1:0];
             end
 
         end
@@ -90,11 +104,11 @@ module wavetable_synth #(
             wr_en     <= 1'b0;
         end else begin
             if (fs_pls & ~fifo_full) begin
+                phase_acc <= phase_acc + phase_inc;
                 wr_en <= 1'b1;
             end else begin
                 wr_en <= 1'b0;
             end
-            phase_acc <= phase_acc + phase_inc;
         end
     end
 endmodule

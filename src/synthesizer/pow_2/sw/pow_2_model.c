@@ -54,9 +54,10 @@ int main(int argc, char const *argv[])
   FILE *f = fopen("input_vector.txt", "w");
   FILE *f_hex = fopen("input_hex_vector.txt", "w");
   FILE *f_total_mult = fopen("total_mult_vector.txt", "w");
+  FILE *f_phase_inc = fopen("phase_inc_vector.txt", "w");
   FILE *f_out = fopen("output_vector.txt", "w");
   uint16_t all_inputs[1 << CONTROL_BIT_WIDTH];
-  if (f == NULL || f_hex == NULL || f_out == NULL || f_total_mult == NULL) {
+  if (f == NULL || f_hex == NULL || f_out == NULL || f_total_mult == NULL || f_phase_inc == NULL) {
     printf("Error opening file!\n");
     return 1;
   }
@@ -70,10 +71,12 @@ int main(int argc, char const *argv[])
     fprintf(f_hex, "%04x\n", all_inputs[i]);
     fprintf(f, "%d\n", all_inputs[i]);
     fprintf(f_total_mult, "%016llx\n", total_mult);
+    fprintf(f_phase_inc, "%u\n", phase_inc);
   }
   fclose(f);
   fclose(f_hex);
   fclose(f_total_mult);
+  fclose(f_phase_inc);
   fclose(f_out);
   generate_frac_lut_file(lut_16bit);
   return 0;

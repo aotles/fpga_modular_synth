@@ -1,0 +1,168 @@
+[*]
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+[*] Wed Dec  2 06:49:47 2026
+[*]
+[dumpfile] "/Users/arel/Desktop/Projects/Programming/FPGA/modular_synth/src/synthesizer/sim/wavetable/dump.vcd"
+[dumpfile_mtime] "Wed Dec  2 06:49:07 2026"
+[dumpfile_size] 188498
+[savefile] "/Users/arel/Desktop/Projects/Programming/FPGA/modular_synth/src/synthesizer/sim/wavetable/wavetable.gtkw"
+[timestart] 0
+[size] 1333 682
+[pos] -1 -1
+*-21.900000 15880000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[markername] AA
+[markername] BB
+[markername] CC
+[markername] DD
+[markername] EE
+[markername] FF
+[markername] GG
+[markername] HH
+[markername] II
+[markername] JJ
+[markername] KK
+[markername] LL
+[markername] MM
+[markername] NN
+[markername] OO
+[markername] PP
+[markername] QQ
+[markername] RR
+[markername] SS
+[markername] TT
+[markername] UU
+[markername] VV
+[markername] WW
+[markername] XX
+[markername] YY
+[markername] ZZ
+[treeopen] wavetable_tb.
+[treeopen] wavetable_tb.u_wavetable.
+[treeopen] wavetable_tb.u_wavetable.u_dds_inst.
+[sst_width] 255
+[signals_width] 292
+[sst_expanded] 1
+[sst_vpaned_height] 188
+@22
+wavetable_tb.u_wavetable.BIT_DEPTH[31:0]
+wavetable_tb.u_wavetable.PHASE_W[31:0]
+@28
+wavetable_tb.u_wavetable.base_enc_down
+wavetable_tb.u_wavetable.base_enc_press
+wavetable_tb.u_wavetable.base_enc_up
+@22
+wavetable_tb.u_wavetable.base_fifo_data[15:0]
+@28
+wavetable_tb.u_wavetable.base_fifo_empty
+wavetable_tb.u_wavetable.base_fifo_rd_en
+@22
+wavetable_tb.u_wavetable.base_mult_i[23:0]
+@28
+wavetable_tb.u_wavetable.base_mult_valid_i
+wavetable_tb.u_wavetable.clk
+wavetable_tb.u_wavetable.fifo_full
+wavetable_tb.u_wavetable.freq_enc_down
+wavetable_tb.u_wavetable.freq_enc_press
+wavetable_tb.u_wavetable.freq_enc_up
+wavetable_tb.u_wavetable.fs_pls
+@22
+wavetable_tb.u_wavetable.mult_fifo_data[15:0]
+@28
+wavetable_tb.u_wavetable.mult_fifo_empty
+wavetable_tb.u_wavetable.mult_fifo_rd_en
+wavetable_tb.u_wavetable.mult_valid_i
+@22
+wavetable_tb.u_wavetable.multiplier_i[23:0]
+@28
+wavetable_tb.u_wavetable.rst_n
+@22
+wavetable_tb.u_wavetable.wr_data[15:0]
+@10421
+[color] 2
+wavetable_tb.u_wavetable.wr_data[15:0]
+@20000
+-
+-
+-
+@28
+wavetable_tb.u_wavetable.wr_en
+@22
+wavetable_tb.u_wavetable.u_dds_inst.ADDR_W[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.BIT_DEPTH[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.DEFAULT_PHASE_INC[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.FRAC_LUT_WIDTH[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.PHASE_W[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.TABLE_SIZE[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.WAVE_SIZE[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.WAVE_W[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.addr[9:0]
+wavetable_tb.u_wavetable.u_dds_inst.base_mult_i[23:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.base_mult_valid_i
+@22
+wavetable_tb.u_wavetable.u_dds_inst.base_phase_inc[23:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.base_phase_mult_valid
+wavetable_tb.u_wavetable.u_dds_inst.clk
+wavetable_tb.u_wavetable.u_dds_inst.fifo_full
+wavetable_tb.u_wavetable.u_dds_inst.freq_enc_down_latch
+wavetable_tb.u_wavetable.u_dds_inst.freq_enc_press_latch
+wavetable_tb.u_wavetable.u_dds_inst.freq_enc_up_latch
+wavetable_tb.u_wavetable.u_dds_inst.fs_pls
+wavetable_tb.u_wavetable.u_dds_inst.mult_valid_i
+@22
+wavetable_tb.u_wavetable.u_dds_inst.mult_x_base_result[47:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.mult_x_base_valid
+@22
+wavetable_tb.u_wavetable.u_dds_inst.multiplier_i[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.phase_acc[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.phase_inc[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.phase_inc_enc[23:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.rst_n
+@22
+wavetable_tb.u_wavetable.u_dds_inst.wr_data[15:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.wr_en
+@22
+wavetable_tb.u_wavetable.u_dds_inst.ADDR_W[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.BIT_DEPTH[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.DEFAULT_PHASE_INC[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.FRAC_LUT_WIDTH[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.PHASE_W[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.TABLE_SIZE[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.WAVE_SIZE[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.WAVE_W[31:0]
+wavetable_tb.u_wavetable.u_dds_inst.addr[9:0]
+wavetable_tb.u_wavetable.u_dds_inst.base_mult_i[23:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.base_mult_valid_i
+@22
+wavetable_tb.u_wavetable.u_dds_inst.base_phase_inc[23:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.base_phase_mult_valid
+wavetable_tb.u_wavetable.u_dds_inst.clk
+wavetable_tb.u_wavetable.u_dds_inst.fifo_full
+wavetable_tb.u_wavetable.u_dds_inst.freq_enc_down_latch
+wavetable_tb.u_wavetable.u_dds_inst.freq_enc_press_latch
+wavetable_tb.u_wavetable.u_dds_inst.freq_enc_up_latch
+wavetable_tb.u_wavetable.u_dds_inst.fs_pls
+wavetable_tb.u_wavetable.u_dds_inst.mult_valid_i
+@22
+wavetable_tb.u_wavetable.u_dds_inst.mult_x_base_result[47:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.mult_x_base_valid
+@22
+wavetable_tb.u_wavetable.u_dds_inst.multiplier_i[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.phase_acc[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.phase_inc[23:0]
+wavetable_tb.u_wavetable.u_dds_inst.phase_inc_enc[23:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.rst_n
+@22
+wavetable_tb.u_wavetable.u_dds_inst.wr_data[15:0]
+@28
+wavetable_tb.u_wavetable.u_dds_inst.wr_en
+[pattern_trace] 1
+[pattern_trace] 0

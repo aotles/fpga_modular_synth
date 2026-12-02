@@ -65,7 +65,7 @@ always_ff @(posedge clk or negedge rst_n) begin
         int_part_r            <= 3'b0;
         sign_part_r           <= 1'b0;
         frac_lut_addr_valid_r <= 1'b0;
-        pow_2_result          <= '0;
+        pow_2_result          <= 24'h10000; //defaults to 1 on init
         pow_2_valid           <= 1'b0;
     end else begin
         curr_state            <= next_state;
