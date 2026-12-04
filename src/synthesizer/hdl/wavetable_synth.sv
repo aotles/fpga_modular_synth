@@ -14,18 +14,17 @@ module wavetable_synth #(
     input  logic                 mult_fifo_empty,
     input  logic [BIT_DEPTH-1:0] mult_fifo_data,
     output logic                 mult_fifo_rd_en,
-    //enc input for freq control //TODO
-    input  logic                 freq_enc_up,
-    input  logic                 freq_enc_press,
-    input  logic                 freq_enc_down,
-
+    //enc input for freq control 
+    input  logic                 mult_enc_up,
+    input  logic                 mult_enc_press,
+    input  logic                 mult_enc_down,
 
     //enc/aux input for base control
     //fifo input
     input  logic                 base_fifo_empty,
     input  logic [BIT_DEPTH-1:0] base_fifo_data,
     output logic                 base_fifo_rd_en,
-    //enc input for base control //TODO
+    //enc input for base control 
     input  logic                 base_enc_up,
     input  logic                 base_enc_press,
     input  logic                 base_enc_down,
@@ -36,13 +35,47 @@ module wavetable_synth #(
     output logic [BIT_DEPTH-1:0] wr_data
 );
 
-logic [PHASE_W-1:0] multiplier_i;
-logic               mult_valid_i;
-logic [PHASE_W-1:0] base_mult_i;
-logic               base_mult_valid_i;
+logic                 mult_control_valid;
+logic [BIT_DEPTH-1:0] mult_control;
+logic [PHASE_W-1:0]   multiplier;
+logic                 mult_valid;
 
-assign mult_fifo_rd_en = ~mult_fifo_empty & fs_pls; //just pop fifo values ever fs_pls
-assign base_fifo_rd_en = ~base_fifo_empty & fs_pls;
+logic                 base_control_valid;
+logic [BIT_DEPTH-1:0] base_control;
+logic [PHASE_W-1:0]   base_mult;
+logic                 base_mult_valid;
+
+enc_input #(
+    .MODE(2),
+    .BIT_WIDTH(BIT_DEPTH)
+) enc_mult_inst (
+    .clk          (clk),
+    .rst_n        (rst_n),
+    .fs_pls       (fs_pls),
+    .fifo_data    (mult_fifo_data),
+    .fifo_empty   (mult_fifo_empty),
+    .fifo_rd_en   (mult_fifo_rd_en),
+    .enc_up       (mult_enc_up),
+    .enc_down     (mult_enc_down),
+    .out_data     (mult_control),
+    .out_valid    (mult_control_valid)
+);
+
+enc_input #(
+    .MODE(2),
+    .BIT_WIDTH(BIT_DEPTH)
+) enc_base_inst (
+    .clk          (clk),
+    .rst_n        (rst_n),
+    .fs_pls       (fs_pls),
+    .fifo_data    (base_fifo_data),
+    .fifo_empty   (base_fifo_empty),
+    .fifo_rd_en   (base_fifo_rd_en),
+    .enc_up       (base_enc_up),
+    .enc_down     (base_enc_down),
+    .out_data     (base_control),
+    .out_valid    (base_control_valid)
+);
 
 pow_2 #( 
     .BIT_DEPTH(BIT_DEPTH)
@@ -50,10 +83,10 @@ pow_2 #(
     .clk          (clk),
     .rst_n        (rst_n),
 
-    .control      (mult_fifo_data),
-    .control_valid(~mult_fifo_empty & fs_pls),
-    .pow_2_valid  (mult_valid_i),
-    .pow_2_result (multiplier_i)
+    .control      (mult_control),
+    .control_valid(mult_control_valid),
+    .pow_2_valid  (mult_valid),
+    .pow_2_result (multiplier)
 );
 
 pow_2 #( 
@@ -62,10 +95,10 @@ pow_2 #(
     .clk          (clk),
     .rst_n        (rst_n),
 
-    .control      (base_fifo_data),
-    .control_valid(~base_fifo_empty & fs_pls),
-    .pow_2_valid  (base_mult_valid_i),
-    .pow_2_result (base_mult_i)
+    .control      (base_control),
+    .control_valid(base_control_valid),
+    .pow_2_valid  (base_mult_valid),
+    .pow_2_result (base_mult)
 );
 
 dds #(
@@ -74,10 +107,10 @@ dds #(
     .clk               (clk),
     .rst_n             (rst_n),
     .fs_pls            (fs_pls),
-    .multiplier_i      (multiplier_i),
-    .mult_valid_i      (mult_valid_i),
-    .base_mult_i       (base_mult_i),
-    .base_mult_valid_i (base_mult_valid_i),
+    .multiplier_i      (multiplier),
+    .mult_valid_i      (mult_valid),
+    .base_mult_i       (base_mult),
+    .base_mult_valid_i (base_mult_valid),
     .wr_en             (wr_en),
     .fifo_full         (fifo_full),
     .wr_data           (wr_data)

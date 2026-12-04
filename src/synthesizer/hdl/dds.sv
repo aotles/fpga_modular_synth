@@ -56,6 +56,8 @@ module dds #(
     wire  [ADDR_W-1:0] addr = phase_acc[PHASE_W-1 -: WAVE_W]; 
 
     // TODO hook up multiple pROMs so that we can index across different wave tables
+    // The best way to do this is just to have all of them hooked up providing data simultaneously and select the appropriate one based on the table index
+    // just by muxing the output
     pROM #(
         .BIT_WIDTH(16),
         .RESET_MODE("SYNC"),
@@ -79,11 +81,13 @@ module dds #(
         end else begin
             base_phase_inc_update <= 1'b0;
             if (base_mult_valid_i) begin
+                //TODO change multiplication to use multiplication primitive from GOWIN
                 base_phase_inc <= 24'( (48'(base_mult_i * DEFAULT_PHASE_INC)) >> FRAC_LUT_WIDTH );
                 base_phase_inc_update <= 1'b1;
             end
             //a little hacky, but we want the phase inc to recalculate whenever either value is updated
             if (mult_valid_i || base_phase_inc_update) begin 
+                //TODO change multiplication to use multiplication primitive from GOWIN
                 phase_inc_long <= (48'(multiplier_i * base_phase_inc)) >> FRAC_LUT_WIDTH;
             end
             
@@ -97,7 +101,6 @@ module dds #(
     end
 
     // process for calculating the new phase accumulator value and write enable signal
-    // technically we're writing the previous sample's value, and kicking off the next sample calculation
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             phase_acc <= '0;

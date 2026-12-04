@@ -5,6 +5,7 @@ TOPLEVEL_LANG ?= verilog
 HDL = $(abspath ../../hdl)
 VERILOG_SOURCES = $(HDL)/oscillator_pkgs/wavetable_pkg.sv
 VERILOG_SOURCES += $(abspath ../../../misc/pROM.sv)
+VERILOG_SOURCES += $(abspath ../../../misc/enc_input.sv)
 VERILOG_SOURCES += $(abspath ../../../clk_div/clk_div.sv)
 VERILOG_SOURCES += $(abspath ../../pow_2/hdl/pow_2.sv)
 VERILOG_SOURCES += $(HDL)/dds.sv $(HDL)/wavetable_synth.sv $(abspath wavetable_tb.sv)
