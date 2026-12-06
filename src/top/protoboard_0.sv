@@ -55,6 +55,8 @@ wire vol_enc_press;
 wire vol_enc_down;
 
 logic clk_1ms;
+logic fs_pls;
+
 wire [wavetable_pkg::BIT_DEPTH*2-1:0] i2s_rx_fifo_rd_data;
 wire                                  i2s_rx_fifo_rd_en;
 wire                                  i2s_rx_fifo_empty;
@@ -62,16 +64,17 @@ wire                                  i2s_rx_fifo_full;
 wire [wavetable_pkg::BIT_DEPTH*2-1:0] i2s_rx_fifo_wr_data;
 wire                                  i2s_rx_fifo_wr_en;
 
-clk_div #(
-    .CLK_FREQ_HZ (27_000_000),
-    .OUT_FREQ_HZ (1_000)
-) clk_div_inst (
-    .clk    (sys_clk),
-    .rst_n  (sys_rst_n),
-    .clk_1ms (clk_1ms)
+clk_div clk_div_inst (
+    .clk(sys_clk),
+    .rst_n(sys_rst_n),
+    .clk_1ms(clk_1ms),
+    .clk_fs(clk_fs),
+    .fs_pls(fs_pls)
 );
 
 
+
+/*
 i2s_rx #(
     .BIT_DEPTH (wavetable_pkg::BIT_DEPTH)
 ) i2s_rx_inst (
@@ -86,6 +89,34 @@ i2s_rx #(
     .fifo_wr_data (i2s_rx_fifo_wr_data),
     .fifo_wr_en   (i2s_rx_fifo_wr_en)
 );
+*/
+wavetable_synth u_wavetable (
+        .clk            (sys_clk),
+        .rst_n          (sys_rst_n),
+        .fs_pls         (fs_pls),
+
+        .mult_fifo_empty(1'b1), //TODO attach properly
+        .mult_fifo_data (),
+        .mult_fifo_rd_en(),
+
+        .mult_enc_up    (vol_enc_up),
+        .mult_enc_press (vol_enc_press),
+        .mult_enc_down  (vol_enc_down),
+
+        .base_fifo_empty(1'b1), //TODO
+        .base_fifo_data (),
+        .base_fifo_rd_en(),
+
+        .base_enc_up    (1'b0), //TODO
+        .base_enc_press (1'b0),
+        .base_enc_down  (1'b0),
+
+        .wr_en          (i2s_rx_fifo_wr_en),
+        .fifo_full      (i2s_rx_fifo_full),
+        .wr_data        (i2s_rx_fifo_wr_data[ wavetable_pkg::BIT_DEPTH-1:0 ])
+    );
+
+assign i2s_rx_fifo_wr_data[wavetable_pkg::BIT_DEPTH*2-1:wavetable_pkg::BIT_DEPTH] = i2s_rx_fifo_wr_data[wavetable_pkg::BIT_DEPTH-1:0];
 
 fifo #(
     .WIDTH (wavetable_pkg::BIT_DEPTH*2),
@@ -102,8 +133,6 @@ fifo #(
     .rd_data (i2s_rx_fifo_rd_data),
     .empty   (i2s_rx_fifo_empty)
 );
-
-
 
 encoder vol_encoder_inst (
     .clk     (sys_clk),
@@ -163,7 +192,6 @@ fifo #(
 );
 
 i2s_tx #(
-    .SYS_CLK_FREQ (27_000_000),
     .BIT_DEPTH (wavetable_pkg::BIT_DEPTH)
 ) i2s_tx_audio_out_inst (
     .clk        (sys_clk),

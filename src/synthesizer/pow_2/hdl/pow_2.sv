@@ -85,6 +85,7 @@ always_comb begin
     sign_part           = sign_part_r;
     frac_lut_addr_valid = 1'b0;
     pow_2_valid_c       = 1'b0;
+    pow_2_result_c      = pow_2_result;
     case (curr_state)
         IDLE: begin
             if (control_valid) begin

@@ -1,9 +1,11 @@
-read_verilog -sv -D GOWIN_SYNTHESIS ../src/synthesizer/hdl/wavetable_pkg.sv
+read_verilog -sv -D GOWIN_SYNTHESIS ../src/synthesizer/hdl/oscillator_pkgs/wavetable_pkg.sv
 read_verilog -sv -D GOWIN_SYNTHESIS ../src/synthesizer/hdl/wavetable_synth.sv
-read_verilog -sv ../src/synthesizer/hdl/wavetable_rom.sv
+read_verilog -sv -I../src/synthesizer/hdl/oscillator_pkgs ../src/synthesizer/hdl/dds.sv
+read_verilog -sv -I../src/synthesizer/pow_2/hdl ../src/synthesizer/pow_2/hdl/pow_2.sv
 read_verilog -sv ../src/misc/fifo.sv
 read_verilog -sv ../src/misc/divide.sv
 read_verilog -sv ../src/misc/trig.sv
+read_verilog -sv ../src/misc/enc_input.sv
 read_verilog -sv ../src/envelope_gen/envelope_gen.sv
 read_verilog -sv ../src/vol/gain.sv
 read_verilog -sv ../src/vol/volume.sv

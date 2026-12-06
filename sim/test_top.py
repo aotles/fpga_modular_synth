@@ -1,69 +1,41 @@
 # This file is public domain, it can be freely copied without restrictions.
 # SPDX-License-Identifier: CC0-1.0
-from __future__ import annotations
-
-import os
-import random
-from pathlib import Path
-
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import RisingEdge
-from cocotb_tools.runner import get_runner
-
-module_name = "top"
-
-LANGUAGE = os.getenv("TOPLEVEL_LANG", "verilog").lower().strip()
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
 
 @cocotb.test()
-async def top_simple_test(dut):
-    """Test that the top module responds correctly to input changes"""
-
-    # Set initial input value to prevent it from floating
+async def proto1_smoke(dut):
+    """Reset proto1 and check its LEDs and outgoing I2S clocks."""
     dut.sys_rst_n.value = 0
+    dut.enc_A.value = 0b11
+    dut.enc_B.value = 0b11
+    dut.enc_C.value = 0b11
+    dut.jack_in_i2s_bclk.value = 0
+    dut.jack_in_i2s_lrck.value = 0
+    dut.jack_in_i2s_din.value = 0
+    cocotb.start_soon(Clock(dut.sys_clk, 37, unit="ns").start(start_high=False))
 
-    # Create a 10us period clock driver on port `sys_clk`
-    clock = Clock(dut.sys_clk, 10, unit="us")
-    # Start the clock. Start it low to avoid issues on the first RisingEdge
-    clock.start(start_high=False)
-
-    # Synchronize with the clock. This will register the initial `d` value
-    await RisingEdge(dut.sys_clk)
-    dut.sys_rst_n.value = 1
-    await RisingEdge(dut.sys_clk)
-
-    expected_val = 0  # Matches initial input value
-    for i in range(100000):
-        val = random.randint(0, 1)
-        #dut.d.value = val  # Assign the random value val to the input port d
+    for _ in range(5):
         await RisingEdge(dut.sys_clk)
-        # assert dut.q.value == expected_val, f"output q was incorrect on the {i}th cycle"
-        # expected_val = val  # Save random value for next RisingEdge
+    await Timer(1, unit="ns")
+    assert int(dut.led.value) == 0x3F
+    await FallingEdge(dut.sys_clk)
+    dut.sys_rst_n.value = 1
 
-    # Check the final input on the next clock
-    await RisingEdge(dut.sys_clk)
-    # assert dut.q.value == expected_val, "output q was incorrect on the last cycle"
-
-
-def test_simple_top_runner():
-    sim = os.getenv("SIM", "icarus")
-
-    proj_path = Path(__file__).resolve().parent
-
-    if LANGUAGE == "verilog":
-        sources = [proj_path / "../src/top/top.v"]
-
-    runner = get_runner(sim)
-    runner.build(
-        sources=sources,
-        hdl_toplevel=module_name,
-        always=True,
-        defines={"COCOTB_SIM": 1},
-    )
-
-    runner.test(hdl_toplevel=module_name, test_module="test_top")
-
-
-if __name__ == "__main__":
-    test_simple_top_runner()
+    previous_bclk = int(dut.i2s_bclk.value)
+    previous_lrck = int(dut.i2s_lrck.value)
+    bclk_edges = 0
+    lrck_edges = 0
+    for _ in range(10_000):
+        await RisingEdge(dut.sys_clk)
+        await Timer(1, unit="ns")
+        bclk = int(dut.i2s_bclk.value)
+        lrck = int(dut.i2s_lrck.value)
+        bclk_edges += bclk != previous_bclk
+        lrck_edges += lrck != previous_lrck
+        previous_bclk, previous_lrck = bclk, lrck
+    assert bclk_edges > 10, f"only {bclk_edges} I2S bit-clock edges"
+    assert lrck_edges > 0, "I2S word clock did not toggle"
+    assert dut.led.value.is_resolvable, f"unresolved LEDs: {dut.led.value}"

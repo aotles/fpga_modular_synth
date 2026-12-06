@@ -65,12 +65,15 @@ logic [1:0] mux_enc_down;
 logic [1:0] mux_enc_select;
 
 logic clk_1ms;
+logic clk_fs;
+logic fs_pls;
 
-clk_div #(
-) clk_div_inst (
-    .clk     (sys_clk),
-    .rst_n   (sys_rst_n),
-    .clk_1ms (clk_1ms)
+clk_div clk_div_inst (
+    .clk(sys_clk),
+    .rst_n(sys_rst_n),
+    .clk_1ms(clk_1ms),
+    .clk_fs(clk_fs),
+    .fs_pls(fs_pls)
 );
 
 genvar i;
@@ -186,32 +189,39 @@ always_ff @(posedge sys_clk) begin
 end
 
 
+wavetable_synth u_wavetable (
+        .clk            (sys_clk),
+        .rst_n          (sys_rst_n),
+        .fs_pls         (fs_pls),
 
-wavetable_synth  #(
-    ) wavetable_synth_inst (
-    .clk           (sys_clk),
-    .rst_n         (sys_rst_n),
-    //fifo IF
-    .wr_en         (fifo_wr_en[0]  ),
-    .wr_data       (fifo_wr_data[0]),
-    .fifo_full     (fifo_full[0]   ),
-    //frequency control fifo input 
-    .rd_en         (fifo_2x_rd_en[0]),
-    .rd_data       (fifo_2x_rd_data[0][wavetable_pkg::BIT_DEPTH-1:0]),
-    .fifo_empty    (fifo_2x_empty[0]),
-    //Encoder IF
-    .freq_enc_up   (mux_enc_up[0]),
-    .freq_enc_press(mux_enc_press[0]),
-    .freq_enc_down (mux_enc_down[0])
-);
+        .mult_fifo_empty(1'b1), //TODO attach properly
+        .mult_fifo_data (),
+        .mult_fifo_rd_en(),
+
+        .mult_enc_up    (mux_enc_up[1]),
+        .mult_enc_press (mux_enc_press[1]),
+        .mult_enc_down  (mux_enc_down[1]),
+
+        .base_fifo_empty(1'b1), //TODO
+        .base_fifo_data (),
+        .base_fifo_rd_en(),
+
+        .base_enc_up    (1'b0), //TODO
+        .base_enc_press (1'b0),
+        .base_enc_down  (1'b0),
+
+        .wr_en          (fifo_wr_en[0]),
+        .fifo_full      (fifo_full[0]),
+        .wr_data        (fifo_wr_data[0])
+    );
 
 volume #(
     .DWIDTH (wavetable_pkg::BIT_DEPTH)
 ) volume_inst (
     .clk            (sys_clk),
     .rst            (!sys_rst_n),
-    .enc_up         (mux_enc_up[1]),
-    .enc_down       (mux_enc_down[1]),
+    .enc_up         (mux_enc_up[0]),
+    .enc_down       (mux_enc_down[0]),
 
     .fifo_in_empty  (fifo_empty[0]  ),
     .fifo_in_data   (fifo_rd_data[0]),
