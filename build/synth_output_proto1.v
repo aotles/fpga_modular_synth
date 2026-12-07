@@ -14675,7 +14675,7 @@ endmodule
 
 (* dynports =  1  *)
 (* top =  1  *)
-(* src = "../src/top/protoboard_1.sv:4.1-255.10" *)
+(* src = "../src/top/protoboard_1.sv:4.1-257.10" *)
 module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_in_i2s_lrck, jack_in_i2s_din, i2s_bclk, i2s_lrck, i2s_din);
   (* src = "../src/top/protoboard_1.sv:8.18-8.25" *)
   input sys_clk;
@@ -14719,38 +14719,38 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
   wire _03_;
   wire _04_;
   wire [2:0] _05_;
-  (* src = "../src/top/protoboard_1.sv:172.9-172.19" *)
+  (* src = "../src/top/protoboard_1.sv:174.9-174.19" *)
   wire _06_;
   wire [5:0] _07_;
   wire [5:0] _08_;
   wire [5:0] _09_;
   (* force_downto = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:274.23-274.25" *)
+  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:274.23-274.25" *)
   wire [5:0] _10_;
   (* force_downto = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:270.26-270.27" *)
+  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:270.26-270.27" *)
   wire [5:0] _11_;
   (* force_downto = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:274.23-274.25" *)
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:274.23-274.25" *)
   wire [5:0] _12_;
   (* force_downto = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:270.26-270.27" *)
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:270.26-270.27" *)
   wire [5:0] _13_;
-  (* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)
-  wire _14_;
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)
-  wire _15_;
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)
-  wire _16_;
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)
-  wire _17_;
   (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)
+  wire _14_;
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)
+  wire _15_;
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)
+  wire _16_;
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)
+  wire _17_;
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)
   wire _18_;
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)
   wire _19_;
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)
   wire _20_;
-  (* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)
+  (* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)
   wire _21_;
   (* src = "../src/top/protoboard_1.sv:67.7-67.14" *)
   wire clk_1ms;
@@ -14801,37 +14801,37 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
   (* src = "../src/top/protoboard_1.sv:62.13-62.23" *)
   wire [1:0] mux_enc_up;
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!sys_rst_n) led_disp_mode <= 1'h0;
     else if (enc_press[0]) led_disp_mode <= _00_;
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!sys_rst_n) led_counter[0] <= 1'h0;
     else if (_02_) led_counter[0] <= _09_[0];
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!sys_rst_n) led_counter[1] <= 1'h0;
     else if (_02_) led_counter[1] <= _09_[1];
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!_03_) led_counter[2] <= 1'h0;
     else if (_01_) led_counter[2] <= _08_[2];
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!_03_) led_counter[3] <= 1'h0;
     else if (_01_) led_counter[3] <= _08_[3];
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!_03_) led_counter[4] <= 1'h0;
     else if (_01_) led_counter[4] <= _08_[4];
   (* \always_ff  = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:171.1-189.4" *)
+  (* src = "../src/top/protoboard_1.sv:173.1-191.4" *)
   always @(posedge sys_clk)
     if (!_03_) led_counter[5] <= 1'h0;
     else if (_01_) led_counter[5] <= _08_[5];
@@ -14840,55 +14840,55 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
   assign led[5] = ~led_counter[5];
   assign led[0] = ~led_counter[0];
   assign _00_ = ~led_disp_mode;
-  assign _11_[1] = led_counter[1] ^(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  led_counter[0];
-  assign _11_[2] = led_counter[2] ^(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[1];
-  assign _11_[3] = led_counter[3] ^(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[2];
-  assign _11_[4] = led_counter[4] ^(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[3];
-  assign _11_[5] = led_counter[5] ^(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[4];
-  assign _13_[1] = led[1] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  led_counter[0];
-  assign _13_[2] = led[2] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[1];
-  assign _13_[3] = led[3] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[2];
-  assign _13_[4] = led[4] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[3];
-  assign _13_[5] = led[5] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[4];
-  assign _10_[2] = led_counter[2] &(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _10_[1];
-  assign _10_[4] = led_counter[4] &(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _10_[3];
-  assign _10_[3] = _14_ &(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  _10_[1];
-  assign _14_ = led_counter[3] &(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)  led_counter[2];
-  assign _10_[1] = led_counter[1] &(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  led_counter[0];
-  assign _19_ = led[2] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _12_[1];
-  assign _20_ = led[4] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _12_[3];
-  assign _12_[4] = led_counter[4] |(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.12-248.41" *)  _20_;
-  assign _12_[3] = _21_ |(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)  _17_;
-  assign _17_ = _18_ &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  _12_[1];
-  assign _18_ = led[3] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)  led[2];
-  assign _21_ = led_counter[3] |(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)  _16_;
-  assign _16_ = led[3] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  led_counter[2];
-  assign _12_[2] = led_counter[2] |(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.12-248.41" *)  _19_;
-  assign _12_[1] = led_counter[1] |(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)  _15_;
-  assign _15_ = led[1] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  led_counter[0];
+  assign _11_[1] = led_counter[1] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  led_counter[0];
+  assign _11_[2] = led_counter[2] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[1];
+  assign _11_[3] = led_counter[3] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[2];
+  assign _11_[4] = led_counter[4] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[3];
+  assign _11_[5] = led_counter[5] ^(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _10_[4];
+  assign _13_[1] = led[1] ^(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  led_counter[0];
+  assign _13_[2] = led[2] ^(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[1];
+  assign _13_[3] = led[3] ^(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[2];
+  assign _13_[4] = led[4] ^(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[3];
+  assign _13_[5] = led[5] ^(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:296.13-296.25" *)  _12_[4];
+  assign _10_[2] = led_counter[2] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _10_[1];
+  assign _10_[4] = led_counter[4] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _10_[3];
+  assign _10_[3] = _14_ &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  _10_[1];
+  assign _14_ = led_counter[3] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)  led_counter[2];
+  assign _10_[1] = led_counter[1] &(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  led_counter[0];
+  assign _19_ = led[2] &(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _12_[1];
+  assign _20_ = led[4] &(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.19-248.41" *)  _12_[3];
+  assign _12_[4] = led_counter[4] |(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.12-248.41" *)  _20_;
+  assign _12_[3] = _21_ |(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)  _17_;
+  assign _17_ = _18_ &(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  _12_[1];
+  assign _18_ = led[3] &(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:241.12-241.34" *)  led[2];
+  assign _21_ = led_counter[3] |(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)  _16_;
+  assign _16_ = led[3] &(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  led_counter[2];
+  assign _12_[2] = led_counter[2] |(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:248.12-248.41" *)  _19_;
+  assign _12_[1] = led_counter[1] |(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.12-240.41" *)  _15_;
+  assign _15_ = led[1] &(* src = "../src/top/protoboard_1.sv:187.32-187.50|/opt/homebrew/bin/../share/yosys/techmap.v:293.27-293.63|/opt/homebrew/bin/../share/yosys/techmap.v:240.19-240.41" *)  led_counter[0];
   assign _04_ = _00_ | _05_[1];
   assign _02_ = _04_ | _05_[2];
   assign _01_ = _05_[1] | _05_[2];
   assign _03_ = sys_rst_n & led_disp_mode;
-  assign _05_[1] = mux_enc_up[0] |(* src = "../src/top/protoboard_1.sv:182.17-182.28" *)  mux_enc_up[1];
-  assign _05_[2] = mux_enc_down[0] |(* src = "../src/top/protoboard_1.sv:184.26-184.39" *)  mux_enc_down[1];
-  assign _06_ = ~(* src = "../src/top/protoboard_1.sv:222.22-222.32" *) sys_rst_n;
-  assign _07_[0] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:184.26-184.39|../src/top/protoboard_1.sv:184.22-186.16" *) led[0] : 1'hx;
-  assign _07_[1] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:184.26-184.39|../src/top/protoboard_1.sv:184.22-186.16" *) _13_[1] : 1'hx;
-  assign _07_[2] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:184.26-184.39|../src/top/protoboard_1.sv:184.22-186.16" *) _13_[2] : 1'hx;
-  assign _07_[3] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:184.26-184.39|../src/top/protoboard_1.sv:184.22-186.16" *) _13_[3] : 1'hx;
-  assign _07_[4] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:184.26-184.39|../src/top/protoboard_1.sv:184.22-186.16" *) _13_[4] : 1'hx;
-  assign _07_[5] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:184.26-184.39|../src/top/protoboard_1.sv:184.22-186.16" *) _13_[5] : 1'hx;
-  assign _08_[0] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:182.17-182.28|../src/top/protoboard_1.sv:182.13-186.16" *) led[0] : _07_[0];
-  assign _08_[1] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:182.17-182.28|../src/top/protoboard_1.sv:182.13-186.16" *) _11_[1] : _07_[1];
-  assign _08_[2] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:182.17-182.28|../src/top/protoboard_1.sv:182.13-186.16" *) _11_[2] : _07_[2];
-  assign _08_[3] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:182.17-182.28|../src/top/protoboard_1.sv:182.13-186.16" *) _11_[3] : _07_[3];
-  assign _08_[4] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:182.17-182.28|../src/top/protoboard_1.sv:182.13-186.16" *) _11_[4] : _07_[4];
-  assign _08_[5] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:182.17-182.28|../src/top/protoboard_1.sv:182.13-186.16" *) _11_[5] : _07_[5];
-  assign _09_[0] = led_disp_mode ? (* src = "../src/top/protoboard_1.sv:179.13-179.27|../src/top/protoboard_1.sv:179.9-187.12" *) _08_[0] : mux_enc_select[0];
-  assign _09_[1] = led_disp_mode ? (* src = "../src/top/protoboard_1.sv:179.13-179.27|../src/top/protoboard_1.sv:179.9-187.12" *) _08_[1] : mux_enc_select[1];
-  assign led[2] = ~(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:279.31-279.37" *) led_counter[2];
-  assign led[4] = ~(* src = "../src/top/protoboard_1.sv:183.32-183.50|/opt/homebrew/bin/../share/yosys/techmap.v:279.31-279.37" *) led_counter[4];
+  assign _05_[1] = mux_enc_up[0] |(* src = "../src/top/protoboard_1.sv:184.17-184.28" *)  mux_enc_up[1];
+  assign _05_[2] = mux_enc_down[0] |(* src = "../src/top/protoboard_1.sv:186.26-186.39" *)  mux_enc_down[1];
+  assign _06_ = ~(* src = "../src/top/protoboard_1.sv:224.22-224.32" *) sys_rst_n;
+  assign _07_[0] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:186.26-186.39|../src/top/protoboard_1.sv:186.22-188.16" *) led[0] : 1'hx;
+  assign _07_[1] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:186.26-186.39|../src/top/protoboard_1.sv:186.22-188.16" *) _13_[1] : 1'hx;
+  assign _07_[2] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:186.26-186.39|../src/top/protoboard_1.sv:186.22-188.16" *) _13_[2] : 1'hx;
+  assign _07_[3] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:186.26-186.39|../src/top/protoboard_1.sv:186.22-188.16" *) _13_[3] : 1'hx;
+  assign _07_[4] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:186.26-186.39|../src/top/protoboard_1.sv:186.22-188.16" *) _13_[4] : 1'hx;
+  assign _07_[5] = _05_[2] ? (* src = "../src/top/protoboard_1.sv:186.26-186.39|../src/top/protoboard_1.sv:186.22-188.16" *) _13_[5] : 1'hx;
+  assign _08_[0] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:184.17-184.28|../src/top/protoboard_1.sv:184.13-188.16" *) led[0] : _07_[0];
+  assign _08_[1] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:184.17-184.28|../src/top/protoboard_1.sv:184.13-188.16" *) _11_[1] : _07_[1];
+  assign _08_[2] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:184.17-184.28|../src/top/protoboard_1.sv:184.13-188.16" *) _11_[2] : _07_[2];
+  assign _08_[3] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:184.17-184.28|../src/top/protoboard_1.sv:184.13-188.16" *) _11_[3] : _07_[3];
+  assign _08_[4] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:184.17-184.28|../src/top/protoboard_1.sv:184.13-188.16" *) _11_[4] : _07_[4];
+  assign _08_[5] = _05_[1] ? (* src = "../src/top/protoboard_1.sv:184.17-184.28|../src/top/protoboard_1.sv:184.13-188.16" *) _11_[5] : _07_[5];
+  assign _09_[0] = led_disp_mode ? (* src = "../src/top/protoboard_1.sv:181.13-181.27|../src/top/protoboard_1.sv:181.9-189.12" *) _08_[0] : mux_enc_select[0];
+  assign _09_[1] = led_disp_mode ? (* src = "../src/top/protoboard_1.sv:181.13-181.27|../src/top/protoboard_1.sv:181.9-189.12" *) _08_[1] : mux_enc_select[1];
+  assign led[2] = ~(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:279.31-279.37" *) led_counter[2];
+  assign led[4] = ~(* src = "../src/top/protoboard_1.sv:185.32-185.50|/opt/homebrew/bin/../share/yosys/techmap.v:279.31-279.37" *) led_counter[4];
   (* module_not_derived = 32'd1 *)
   (* src = "../src/top/protoboard_1.sv:71.9-77.2" *)
   clk_div clk_div_inst (
@@ -14924,7 +14924,7 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
     .rst_n(sys_rst_n),
     .up(enc_up[1])
   );
-  (* src = "../src/top/protoboard_1.sv:155.3-167.2" *)
+  (* src = "../src/top/protoboard_1.sv:157.3-169.2" *)
   \$paramod\enc_mux\NUM_OUTPUTS=s32'00000000000000000000000000000010  enc_mux_inst (
     .clk(sys_clk),
     .data_down(enc_down[1]),
@@ -14938,7 +14938,29 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
     .select_down(enc_down[0]),
     .select_up(enc_up[0])
   );
-  (* src = "../src/top/protoboard_1.sv:123.7-134.6" *)
+  (* src = "../src/top/protoboard_1.sv:125.7-136.6" *)
+  \$paramod$28704d8bf4447e08602ecae7770c77318b280126\fifo  \fifo_2x_gen[0].fifo_2x_inst  (
+    .clk(sys_clk),
+    .empty(fifo_2x_empty[0]),
+    .full(fifo_2x_full[0]),
+    .rd_data(fifo_2x_rd_data[31:0]),
+    .rd_en(fifo_2x_rd_en[0]),
+    .rst_n(sys_rst_n),
+    .wr_data(fifo_2x_wr_data[31:0]),
+    .wr_en(fifo_2x_wr_en[0])
+  );
+  (* src = "../src/top/protoboard_1.sv:140.7-151.6" *)
+  \$paramod\i2s_rx\BIT_DEPTH=s32'00000000000000000000000000010000  \fifo_2x_gen[0].i2s_rx_inst  (
+    .bclk(jack_in_i2s_bclk[0]),
+    .clk(sys_clk),
+    .fifo_full(fifo_2x_full[0]),
+    .fifo_wr_data(fifo_2x_wr_data[31:0]),
+    .fifo_wr_en(fifo_2x_wr_en[0]),
+    .lrck(jack_in_i2s_lrck[0]),
+    .rst_n(sys_rst_n),
+    .sdata(jack_in_i2s_din[0])
+  );
+  (* src = "../src/top/protoboard_1.sv:125.7-136.6" *)
   \$paramod$28704d8bf4447e08602ecae7770c77318b280126\fifo  \fifo_2x_gen[1].fifo_2x_inst  (
     .clk(sys_clk),
     .empty(fifo_2x_empty[1]),
@@ -14949,7 +14971,7 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
     .wr_data(fifo_2x_wr_data[63:32]),
     .wr_en(fifo_2x_wr_en[1])
   );
-  (* src = "../src/top/protoboard_1.sv:138.7-149.6" *)
+  (* src = "../src/top/protoboard_1.sv:140.7-151.6" *)
   \$paramod\i2s_rx\BIT_DEPTH=s32'00000000000000000000000000010000  \fifo_2x_gen[1].i2s_rx_inst  (
     .bclk(jack_in_i2s_bclk[1]),
     .clk(sys_clk),
@@ -14982,7 +15004,7 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
     .wr_data(fifo_wr_data[31:16]),
     .wr_en(fifo_wr_en[1])
   );
-  (* src = "../src/top/protoboard_1.sv:241.3-252.2" *)
+  (* src = "../src/top/protoboard_1.sv:243.3-254.2" *)
   \$paramod\i2s_tx\BIT_DEPTH=s32'00000000000000000000000000010000  i2s_tx_audio_out_inst (
     .bclk(i2s_bclk),
     .clk(sys_clk),
@@ -14994,7 +15016,7 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
     .sdata(i2s_din)
   );
   (* module_not_derived = 32'd1 *)
-  (* src = "../src/top/protoboard_1.sv:192.17-216.6" *)
+  (* src = "../src/top/protoboard_1.sv:194.17-218.6" *)
   wavetable_synth u_wavetable (
     .base_enc_down(1'h0),
     .base_enc_press(1'h0),
@@ -15006,12 +15028,14 @@ module top(sys_clk, sys_rst_n, led, enc_A, enc_B, enc_C, jack_in_i2s_bclk, jack_
     .mult_enc_down(mux_enc_down[1]),
     .mult_enc_press(mux_enc_press[1]),
     .mult_enc_up(mux_enc_up[1]),
-    .mult_fifo_empty(1'h1),
+    .mult_fifo_data(fifo_2x_rd_data[15:0]),
+    .mult_fifo_empty(fifo_2x_empty[0]),
+    .mult_fifo_rd_en(fifo_2x_rd_en[0]),
     .rst_n(sys_rst_n),
     .wr_data(fifo_wr_data[15:0]),
     .wr_en(fifo_wr_en[0])
   );
-  (* src = "../src/top/protoboard_1.sv:220.3-237.2" *)
+  (* src = "../src/top/protoboard_1.sv:222.3-239.2" *)
   \$paramod\volume\DWIDTH=s32'00000000000000000000000000010000  volume_inst (
     .clk(sys_clk),
     .control_fifo_data(fifo_2x_rd_data[47:32]),

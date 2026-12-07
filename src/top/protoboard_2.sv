@@ -143,41 +143,8 @@ always_ff @(posedge sys_clk) begin
     end
 end
 
-// LFO for frequency control
-/*
-wavetable_synth  #(
-    .DEFAULT_PHASE_INC (24'd100) // example phase increment for LFO of 1Hz
-    ) LFO_wavetable_synth_inst (
-    .clk           (sys_clk),
-    .rst_n         (sys_rst_n),
-    //fifo IF
-    .wr_en         (fifo_wr_en[0]  ),
-    .wr_data       (fifo_wr_data[0]),
-    .fifo_full     (fifo_full[0]   ),
-    //Encoder IF
-    .freq_enc_up   (mux_enc_up[0]),
-    .freq_enc_press(mux_enc_press[0]),
-    .freq_enc_down (mux_enc_down[0])
-);
-
-volume #(
-    .DWIDTH (wavetable_pkg::BIT_DEPTH)
-) volume_inst (
-    .clk            (sys_clk),
-    .rst            (!sys_rst_n),
-    .enc_up         (mux_enc_up[1]),
-    .enc_down       (mux_enc_down[1]),
-
-    .fifo_in_empty  (fifo_empty[0]  ),
-    .fifo_in_data   (fifo_rd_data[0]),
-    .fifo_in_rd_en  (fifo_rd_en[0]  ),
-
-    .fifo_out_data  (fifo_wr_data[1]),
-    .fifo_out_wr_en (fifo_wr_en[1]  ),
-    .fifo_out_full  (fifo_full[1]   )
-);
-*/
 //instantiate sequencer instead of above LFO
+//Frequency data
 sequencer #(
     .BIT_DEPTH (wavetable_pkg::BIT_DEPTH)
 ) sequencer_inst (
@@ -190,6 +157,7 @@ sequencer #(
     .fifo_full  (fifo_full[1])
 );
 
+//Frequency data out over jack0
 i2s_tx #(
     .BIT_DEPTH (wavetable_pkg::BIT_DEPTH)
 ) i2s_tx_audio_out_inst (
@@ -205,36 +173,7 @@ i2s_tx #(
     .sdata      (jack_out_i2s_dout[0])
 );
 
-//LFO for generating clk to envelope control
-/*
-wavetable_synth  #(
-    .DEFAULT_PHASE_INC (24'd100) // example phase increment for LFO of 1Hz
-    ) LFO_wavetable_synth_inst_1 (
-    .clk           (sys_clk),
-    .rst_n         (sys_rst_n),
-    //fifo IF
-    .wr_en         (fifo_wr_en[4]  ),
-    .wr_data       (fifo_wr_data[4]),
-    .fifo_full     (fifo_full[4]   ),
-    //Encoder IF
-    .freq_enc_up   (mux_enc_up[2]),
-    .freq_enc_press(mux_enc_press[2]),
-    .freq_enc_down (mux_enc_down[2])
-);
-*/
-//
-//trig #(
-//    .BIT_DEPTH (wavetable_pkg::BIT_DEPTH)
-//) trig_inst (
-//    .sys_clk    (sys_clk),
-//    .sys_rst_n  (sys_rst_n),
-//    .rd_en      (fifo_rd_en[2]),
-//    .rd_data    (fifo_rd_data[2]),
-//    .fifo_empty (fifo_empty[2]),
-//    .trig_o     (trig_o)
-//);
-
-// 1 ms tick (one sys_clk wide) from the divided clock, plus a test trigger every 5 s
+// 1 ms tick (one sys_clk wide) from the divided clock, plus a test trigger every .5 s
 always_ff @(posedge sys_clk or negedge sys_rst_n) begin
     if (!sys_rst_n) begin
         clk_1ms_dff <= 2'b00;
@@ -274,25 +213,6 @@ envelope_gen #(
     .wr_data       (fifo_wr_data[4]),
     .fifo_full     (fifo_full[4])
 );
-
-/*
-volume #(
-    .DWIDTH (wavetable_pkg::BIT_DEPTH)
-) volume_inst_1 (
-    .clk            (sys_clk),
-    .rst            (!sys_rst_n),
-    .enc_up         (mux_enc_up[3]),
-    .enc_down       (mux_enc_down[3]),
-
-    .fifo_in_empty  (fifo_empty[4]  ),
-    .fifo_in_data   (fifo_rd_data[4]),
-    .fifo_in_rd_en  (fifo_rd_en[4]  ),
-
-    .fifo_out_data  (fifo_wr_data[3]),
-    .fifo_out_wr_en (fifo_wr_en[3]  ),
-    .fifo_out_full  (fifo_full[3]   )
-);
-*/
 
 i2s_tx #(
     .BIT_DEPTH (wavetable_pkg::BIT_DEPTH)

@@ -116,6 +116,8 @@ endgenerate
 
 genvar k;
 generate
+//Frequency data in from jack[0]
+//Volume data in from jack[1]
 for (genvar k = 0; k < NUM_2X_FIFOS; k = k + 1) begin: fifo_2x_gen
     fifo #(
         .WIDTH (wavetable_pkg::BIT_DEPTH*2),
@@ -194,9 +196,9 @@ wavetable_synth u_wavetable (
         .rst_n          (sys_rst_n),
         .fs_pls         (fs_pls),
 
-        .mult_fifo_empty(1'b1), //TODO attach properly
-        .mult_fifo_data (),
-        .mult_fifo_rd_en(),
+        .mult_fifo_empty(fifo_2x_empty[0]), 
+        .mult_fifo_data (fifo_2x_rd_data[0][wavetable_pkg::BIT_DEPTH-1:0]),
+        .mult_fifo_rd_en(fifo_2x_rd_en[0]),
 
         .mult_enc_up    (mux_enc_up[1]),
         .mult_enc_press (mux_enc_press[1]),

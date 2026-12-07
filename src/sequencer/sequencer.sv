@@ -21,22 +21,22 @@ module sequencer #(
 	// The oscillator being sequenced should use DEFAULT_PHASE_INC = 0.
 	function automatic logic [15:0] frequency_at(input logic [3:0] index);
 		case (index)
-			4'd0:  frequency_at = 16'd23410;  // C4 261.63 Hz
-			4'd1:  frequency_at = 16'd29495;  // E4 329.63 Hz
-			4'd2:  frequency_at = 16'd35075;  // G4 392.00 Hz
-			4'd3:  frequency_at = 16'd29495;  // E4 329.63 Hz
-			4'd4:  frequency_at = 16'd39371;  // A4 440.00 Hz
-			4'd5:  frequency_at = 16'd35075;  // G4 392.00 Hz
-			4'd6:  frequency_at = 16'd29495;  // E4 329.63 Hz
-			4'd7:  frequency_at = 16'd26277;  // D4 293.66 Hz
-			4'd8:  frequency_at = 16'd23410;  // C4 261.63 Hz
-			4'd9:  frequency_at = 16'd29495;  // E4 329.63 Hz
-			4'd10: frequency_at = 16'd35075;  // G4 392.00 Hz
-			4'd11: frequency_at = 16'd46820;  // C5 523.25 Hz
-			4'd12: frequency_at = 16'd44192;  // B4 493.88 Hz
-			4'd13: frequency_at = 16'd35075;  // G4 392.00 Hz
-			4'd14: frequency_at = 16'd52553;  // D5 587.33 Hz
-			4'd15: frequency_at = 16'd46820;  // C5 523.25 Hz
+			4'd0:  frequency_at = 16'h0000;  
+			4'd1:  frequency_at = 16'h0100;  
+			4'd2:  frequency_at = 16'h0400;  
+			4'd3:  frequency_at = 16'h0800;  
+			4'd4:  frequency_at = 16'h1000;  
+			4'd5:  frequency_at = 16'h0800;  
+			4'd6:  frequency_at = 16'h0400;  
+			4'd7:  frequency_at = 16'h0100;  
+			4'd8:  frequency_at = 16'h0000;  
+			4'd9:  frequency_at = (16'h0000 - 16'h0100);  
+			4'd10: frequency_at = (16'h0000 - 16'h0400);  
+			4'd11: frequency_at = (16'h0000 - 16'h0800);  
+			4'd12: frequency_at = (16'h0000 - 16'h1000);  
+			4'd13: frequency_at = (16'h0000 - 16'h0800);  
+			4'd14: frequency_at = (16'h0000 - 16'h0400);  
+			4'd15: frequency_at = (16'h0000 - 16'h0100);  
 			default: frequency_at = 16'd23410;
 		endcase
 	endfunction
