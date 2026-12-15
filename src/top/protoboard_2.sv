@@ -186,7 +186,7 @@ always_ff @(posedge sys_clk or negedge sys_rst_n) begin
         trig_o      <= 1'b0;
         if (clk_1ms_dff == 2'b01) begin
             ms_pulse <= 1'b1;
-            if (ms_counter >= 17'd500) begin
+            if (ms_counter >= 17'd1000) begin
                 ms_counter <= 17'd0;
                 trig_o     <= 1'b1;
             end else begin
