@@ -13368,7 +13368,7 @@ module \$paramod\volume\DWIDTH=s32'00000000000000000000000000010000 (clk, rst, e
   (* \always_ff  = 32'd1 *)
   (* src = "../src/vol/volume.sv:53.1-80.4" *)
   always @(posedge clk, posedge rst)
-    if (rst) \gain_center_reg[9]  <= 1'h1;
+    if (rst) \gain_center_reg[9]  <= 1'h0;
     else if (_004_) \gain_center_reg[9]  <= _001_[9];
   assign gain_center[9] = \gain_center_reg[9] ;
   reg \gain_center_reg[10] ;

@@ -39640,8 +39640,9 @@
           "parameters": {
           },
           "attributes": {
+            "always_ff": "00000000000000000000000000000001",
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:115.8-115.68"
+            "src": "../src/vol/volume.sv:53.1-80.4|/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:115.8-115.68"
           },
           "port_directions": {
             "CE": "input",
@@ -39651,11 +39652,11 @@
             "Q": "output"
           },
           "connections": {
-            "CE": [ 948 ],
+            "CE": [ 903 ],
             "CLEAR": [ 26 ],
             "CLK": [ 27 ],
-            "D": [ 366 ],
-            "Q": [ 1001 ]
+            "D": [ 1001 ],
+            "Q": [ 923 ]
           }
         },
         "led_counter_DFFRE_Q_5_D_LUT3_F_I2_LUT2_I1_F_LUT2_F_I1_LUT4_I3_F_LUT4_F_3_I0_LUT2_I0_I1_LUT1_I0_F_MUX2_LUT5_I1_O_MUX2_LUT6_I1_O_MUX2_LUT7_I0_O_DFFCE_Q_2": {
@@ -39678,33 +39679,32 @@
             "CE": [ 948 ],
             "CLEAR": [ 26 ],
             "CLK": [ 27 ],
-            "D": [ 365 ],
+            "D": [ 366 ],
             "Q": [ 1002 ]
           }
         },
-        "led_counter_DFFRE_Q_5_D_LUT3_F_I2_LUT2_I1_F_LUT2_F_I1_LUT4_I3_F_LUT4_F_3_I0_LUT2_I0_I1_LUT1_I0_F_MUX2_LUT5_I1_O_MUX2_LUT6_I1_O_MUX2_LUT7_I0_O_DFFPE_Q": {
+        "led_counter_DFFRE_Q_5_D_LUT3_F_I2_LUT2_I1_F_LUT2_F_I1_LUT4_I3_F_LUT4_F_3_I0_LUT2_I0_I1_LUT1_I0_F_MUX2_LUT5_I1_O_MUX2_LUT6_I1_O_MUX2_LUT7_I0_O_DFFCE_Q_3": {
           "hide_name": 0,
-          "type": "DFFPE",
+          "type": "DFFCE",
           "parameters": {
           },
           "attributes": {
-            "always_ff": "00000000000000000000000000000001",
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "../src/vol/volume.sv:53.1-80.4|/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:103.8-103.69"
+            "src": "/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:115.8-115.68"
           },
           "port_directions": {
             "CE": "input",
+            "CLEAR": "input",
             "CLK": "input",
             "D": "input",
-            "PRESET": "input",
             "Q": "output"
           },
           "connections": {
-            "CE": [ 903 ],
+            "CE": [ 948 ],
+            "CLEAR": [ 26 ],
             "CLK": [ 27 ],
-            "D": [ 1003 ],
-            "PRESET": [ 26 ],
-            "Q": [ 923 ]
+            "D": [ 365 ],
+            "Q": [ 1003 ]
           }
         },
         "led_counter_DFFRE_Q_5_D_LUT3_F_I2_LUT2_I1_F_LUT2_F_I1_LUT4_I3_F_LUT4_F_3_I0_LUT2_I0_I1_LUT1_I0_F_MUX2_LUT5_I1_O_MUX2_LUT6_I1_O_MUX2_LUT7_I0_O_LUT2_F": {
@@ -39984,7 +39984,7 @@
             "I3": "input"
           },
           "connections": {
-            "F": [ 1003 ],
+            "F": [ 1001 ],
             "I0": [ 923 ],
             "I1": [ 1013 ],
             "I2": [ 940 ],
@@ -43403,7 +43403,7 @@
           "connections": {
             "F": [ 1159 ],
             "I0": [ 924 ],
-            "I1": [ 1001 ]
+            "I1": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3": {
@@ -43427,7 +43427,7 @@
             "F": [ 1161 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 1159 ]
           }
         },
@@ -43474,7 +43474,7 @@
             "F": [ 1162 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 1159 ]
           }
         },
@@ -43543,7 +43543,7 @@
             "F": [ 1166 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 1159 ]
           }
         },
@@ -43568,7 +43568,7 @@
             "F": [ 1167 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 1159 ]
           }
         },
@@ -43745,7 +43745,7 @@
             "I0": [ 1180 ],
             "I1": [ 1181 ],
             "O": [ 1178 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLEAR_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT4_F": {
@@ -43769,7 +43769,7 @@
             "F": [ 1180 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -43794,7 +43794,7 @@
             "F": [ 1181 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -43817,7 +43817,7 @@
             "I0": [ 1182 ],
             "I1": [ 1183 ],
             "O": [ 1179 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLEAR_MUX2_LUT7_O_I0_MUX2_LUT6_O_I1_MUX2_LUT5_O_I0_LUT4_F": {
@@ -43841,7 +43841,7 @@
             "F": [ 1182 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -43866,7 +43866,7 @@
             "F": [ 1183 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -43911,7 +43911,7 @@
             "I0": [ 1186 ],
             "I1": [ 1187 ],
             "O": [ 1184 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLEAR_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT4_F": {
@@ -43935,7 +43935,7 @@
             "F": [ 1186 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -43960,7 +43960,7 @@
             "F": [ 1187 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -43983,7 +43983,7 @@
             "I0": [ 1188 ],
             "I1": [ 1189 ],
             "O": [ 1185 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLEAR_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I0_LUT4_F": {
@@ -44007,7 +44007,7 @@
             "F": [ 1188 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44032,7 +44032,7 @@
             "F": [ 1189 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44099,7 +44099,7 @@
             "I0": [ 1194 ],
             "I1": [ 1195 ],
             "O": [ 1192 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLK_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT4_F": {
@@ -44123,7 +44123,7 @@
             "F": [ 1194 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44148,7 +44148,7 @@
             "F": [ 1195 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44171,7 +44171,7 @@
             "I0": [ 1196 ],
             "I1": [ 1197 ],
             "O": [ 1193 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLK_MUX2_LUT7_O_I0_MUX2_LUT6_O_I1_MUX2_LUT5_O_I0_LUT4_F": {
@@ -44195,7 +44195,7 @@
             "F": [ 1196 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44220,7 +44220,7 @@
             "F": [ 1197 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44265,7 +44265,7 @@
             "I0": [ 1200 ],
             "I1": [ 1201 ],
             "O": [ 1198 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLK_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT4_F": {
@@ -44289,7 +44289,7 @@
             "F": [ 1200 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44314,7 +44314,7 @@
             "F": [ 1201 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44337,7 +44337,7 @@
             "I0": [ 1202 ],
             "I1": [ 1203 ],
             "O": [ 1199 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0_LUT4_I3_F_MUX2_LUT5_I1_O_DLC_CLK_Q_DLC_Q_CLK_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I0_LUT4_F": {
@@ -44361,7 +44361,7 @@
             "F": [ 1202 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44386,7 +44386,7 @@
             "F": [ 1203 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 924 ]
           }
         },
@@ -44663,7 +44663,7 @@
           "connections": {
             "F": [ 1214 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 994 ]
           }
         },
@@ -44787,7 +44787,7 @@
           "connections": {
             "F": [ 1170 ],
             "I0": [ 924 ],
-            "I1": [ 1001 ],
+            "I1": [ 1002 ],
             "I2": [ 1004 ],
             "I3": [ 1160 ]
           }
@@ -44811,7 +44811,7 @@
           "connections": {
             "F": [ 1160 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 994 ]
           }
         },
@@ -44901,7 +44901,7 @@
             "I0": [ 1227 ],
             "I1": [ 1228 ],
             "O": [ 1224 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -44967,7 +44967,7 @@
           "connections": {
             "F": [ 1230 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45014,7 +45014,7 @@
           "connections": {
             "F": [ 1231 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45059,7 +45059,7 @@
             "I0": [ 1233 ],
             "I1": [ 1234 ],
             "O": [ 1225 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -45125,7 +45125,7 @@
           "connections": {
             "F": [ 1236 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45172,7 +45172,7 @@
           "connections": {
             "F": [ 1237 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45239,7 +45239,7 @@
             "I0": [ 1241 ],
             "I1": [ 1242 ],
             "O": [ 1239 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_MUX2_LUT8_O_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -45305,7 +45305,7 @@
           "connections": {
             "F": [ 1244 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45352,7 +45352,7 @@
           "connections": {
             "F": [ 1245 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45397,7 +45397,7 @@
             "I0": [ 1247 ],
             "I1": [ 1248 ],
             "O": [ 1240 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -45463,7 +45463,7 @@
           "connections": {
             "F": [ 1250 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -45510,7 +45510,7 @@
           "connections": {
             "F": [ 1251 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -46162,7 +46162,7 @@
             "I0": [ 1260 ],
             "I1": [ 1261 ],
             "O": [ 1258 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_Q_MUX2_LUT8_O_I0_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -46228,7 +46228,7 @@
           "connections": {
             "F": [ 1263 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -46275,7 +46275,7 @@
           "connections": {
             "F": [ 1264 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -46320,7 +46320,7 @@
             "I0": [ 1266 ],
             "I1": [ 1267 ],
             "O": [ 1259 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_Q_MUX2_LUT8_O_I0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -46484,7 +46484,7 @@
             "I0": [ 1274 ],
             "I1": [ 1275 ],
             "O": [ 1272 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_Q_MUX2_LUT8_O_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -46550,7 +46550,7 @@
           "connections": {
             "F": [ 1277 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -46597,7 +46597,7 @@
           "connections": {
             "F": [ 1278 ],
             "I0": [ 923 ],
-            "I1": [ 1002 ],
+            "I1": [ 1003 ],
             "I2": [ 910 ],
             "I3": [ 1005 ]
           }
@@ -46642,7 +46642,7 @@
             "I0": [ 1280 ],
             "I1": [ 1281 ],
             "O": [ 1273 ],
-            "S0": [ 1001 ]
+            "S0": [ 1002 ]
           }
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_Q_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O": {
@@ -128804,7 +128804,7 @@
             "F": [ 4898 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 994 ]
           }
         },
@@ -128829,7 +128829,7 @@
             "F": [ 4899 ],
             "I0": [ 70 ],
             "I1": [ 923 ],
-            "I2": [ 1002 ],
+            "I2": [ 1003 ],
             "I3": [ 994 ]
           }
         },
@@ -207949,7 +207949,7 @@
         },
         "led_counter_DFFRE_Q_5_D_LUT3_F_I2_LUT2_I1_F_LUT2_F_I1_LUT4_I3_F": {
           "hide_name": 0,
-          "bits": [ 916, 1012, 1016, 1019, 947, 946, 942, 1003, 937, 935, 1006, 915, 933, 904 ],
+          "bits": [ 916, 1012, 1016, 1019, 947, 946, 942, 1001, 937, 935, 1006, 915, 933, 904 ],
           "offset": 2,
           "attributes": {
           }
@@ -208336,7 +208336,7 @@
         },
         "led_counter_DFFRE_Q_5_D_LUT3_F_I2_LUT2_I1_F_LUT2_F_I1_LUT4_I3_F_LUT4_F_3_I0_LUT2_I0_I1_LUT1_I0_F_MUX2_LUT5_I1_O_MUX2_LUT6_I1_O_MUX2_LUT7_I0_O": {
           "hide_name": 0,
-          "bits": [ 70, 923, 1002, 924, 1001, 1004, 994 ],
+          "bits": [ 70, 923, 1003, 924, 1002, 1004, 994 ],
           "attributes": {
             "force_downto": "00000000000000000000000000000001",
             "src": "/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:130.20-130.21"
@@ -208967,7 +208967,7 @@
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_1_Q_LUT2_I1_F_MUX2_LUT5_I1_O_DLC_CLEAR_Q_DLC_Q_CLK_MUX2_LUT6_O_I0_MUX2_LUT5_O_S0_LUT2_I0_F_LUT2_F_3_I0": {
           "hide_name": 0,
-          "bits": [ 70, 923, 1002, 1159, 994 ],
+          "bits": [ 70, 923, 1003, 1159, 994 ],
           "attributes": {
             "force_downto": "00000000000000000000000000000001",
             "src": "/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:130.20-130.21"
@@ -209542,7 +209542,7 @@
         },
         "led_counter_DFFRE_Q_CE_LUT2_I1_F_DFFCE_CE_2_Q": {
           "hide_name": 0,
-          "bits": [ 923, 1002, 910, 1005, 924, 1001, 1226, 994 ],
+          "bits": [ 923, 1003, 910, 1005, 924, 1002, 1226, 994 ],
           "attributes": {
             "force_downto": "00000000000000000000000000000001",
             "src": "/opt/homebrew/bin/../share/yosys/gowin/cells_map.v:130.20-130.21"

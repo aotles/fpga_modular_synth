@@ -6,7 +6,7 @@
  \----------------------------------------------------------------------------/
  Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 21.0.0.21000334)
 
--- Executing script file `/var/folders/ck/2q7kcx450pz3pzshjchz7w0w0000gn/T//synth-proto1.KQwUtC' --
+-- Executing script file `/var/folders/ck/2q7kcx450pz3pzshjchz7w0w0000gn/T//synth-proto1.LXjTzw' --
 
 1. Executing Verilog-2005 frontend: ../src/synthesizer/hdl/oscillator_pkgs/wavetable_pkg.sv
 Parsing SystemVerilog input from `../src/synthesizer/hdl/oscillator_pkgs/wavetable_pkg.sv' to AST representation.
@@ -50,9 +50,8 @@ Successfully finished Verilog frontend.
 9. Executing Verilog-2005 frontend: ../src/envelope_gen/envelope_gen.sv
 Parsing SystemVerilog input from `../src/envelope_gen/envelope_gen.sv' to AST representation.
 Generating RTLIL representation for module `\envelope_gen'.
-Warning: Replacing memory \as_amp with list of registers. See ../src/envelope_gen/envelope_gen.sv:102
-Warning: Replacing memory \adsr_time with list of registers. See ../src/envelope_gen/envelope_gen.sv:84
-Warning: Replacing memory \adr_incr with list of registers. See ../src/envelope_gen/envelope_gen.sv:144
+Warning: Replacing memory \clk_incr with list of registers. See ../src/envelope_gen/envelope_gen.sv:101
+Warning: Replacing memory \as_amp with list of registers. See ../src/envelope_gen/envelope_gen.sv:83
 Successfully finished Verilog frontend.
 
 10. Executing Verilog-2005 frontend: ../src/vol/gain.sv
@@ -3552,8 +3551,8 @@ Using template $_DFF_PP1_ for cells of type $_DFF_PP1_.
 Using template $_DFF_PP0_ for cells of type $_DFF_PP0_.
 Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
 Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
-Using template $_DFFE_PP1P_ for cells of type $_DFFE_PP1P_.
 Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template $_DFFE_PP1P_ for cells of type $_DFFE_PP1P_.
 No more expansions possible.
 <suppressed ~618 debug messages>
 
@@ -4008,15 +4007,15 @@ Module top: replaced 4025 cells with 24293 new cells, skipped 5661 cells.
       84 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
        9 OBUF
       16 DLC
-     312 DFFCE
+     313 DFFCE
      144 DFFC
-      13 DFFPE
+      12 DFFPE
       66 DFFP
       24 DFFRE
        1 DFFR
       35 DFFE
-      13 DFFPE_$abc9_byp
-     312 DFFCE_$abc9_byp
+      12 DFFPE_$abc9_byp
+     313 DFFCE_$abc9_byp
       66 DFFP_$abc9_byp
      144 DFFC_$abc9_byp
       16 $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4
@@ -4097,7 +4096,7 @@ ABC: + &write -n <abc-temp-dir>/output.aig
 ABC: + &verify 
 ABC: Networks are equivalent.  Time =     0.81 sec
 ABC: + time 
-ABC: elapse: 11.05 seconds, total: 11.05 seconds
+ABC: elapse: 11.08 seconds, total: 11.08 seconds
 
 25.44.19.6. Executing AIGER frontend.
 <suppressed ~11 debug messages>
@@ -4105,8 +4104,8 @@ Removed 38686 unused cells and 42484 unused wires.
 
 25.44.19.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
 ABC RESULTS:              $lut cells:     3065
-ABC RESULTS:   \DFFPE_$abc9_byp cells:       13
-ABC RESULTS:   \DFFCE_$abc9_byp cells:      312
+ABC RESULTS:   \DFFPE_$abc9_byp cells:       12
+ABC RESULTS:   \DFFCE_$abc9_byp cells:      313
 ABC RESULTS:   \DFFP_$abc9_byp cells:       66
 ABC RESULTS:   \DFFC_$abc9_byp cells:      144
 ABC RESULTS:           input signals:      574
@@ -7260,10 +7259,10 @@ Removed 0 unused modules.
         3   pROM
       595 submodules
       144   DFFC
-      312   DFFCE
+      313   DFFCE
        35   DFFE
        66   DFFP
-       13   DFFPE
+       12   DFFPE
         1   DFFR
        24   DFFRE
 
@@ -7303,10 +7302,10 @@ Removed 0 unused modules.
         3   pROM
       595 submodules
       144   DFFC
-      312   DFFCE
+      313   DFFCE
        35   DFFE
        66   DFFP
-       13   DFFPE
+       12   DFFPE
         1   DFFR
        24   DFFRE
 
@@ -7316,7 +7315,7 @@ Found and reported 0 problems.
 
 26. Executing JSON backend.
 
-Warnings: 22 unique messages, 22 total
-End of script. Logfile hash: 05b1926152, time: 13.90s, user: 3.49s, system: 0.18s, MEM: 342.17 MB peak
+Warnings: 21 unique messages, 21 total
+End of script. Logfile hash: 736b94caeb, time: 13.85s, user: 3.18s, system: 0.17s, MEM: 348.39 MB peak
 Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 21.0.0.21000334)
-Time spent: 75% 1x abc9_exe (11 sec), 5% 15x techmap (0 sec), ...
+Time spent: 76% 1x abc9_exe (11 sec), 5% 15x techmap (0 sec), ...

@@ -52,7 +52,7 @@ gain #(
 
 always_ff @(posedge clk or posedge rst) begin
     if (rst) begin
-        gain_center <= 16'h0200; //default to gain of 0.125 (in Q4.12 format)
+        gain_center <= 16'h0000; //default to gain of 0.125 (in Q4.12 format)
         gain_offset <= 16'h0000; 
         gain <= gain_center + gain_offset;
     end else begin

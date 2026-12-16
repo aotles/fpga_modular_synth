@@ -27,7 +27,6 @@ module envelope_gen # (
 
     input logic trig_a,              // trigger input for the attack section of envelope generator
     input logic trig_r,              // trigger input for the release section of envelope generator
-    input logic ms_pulse,         // millisecond pulse input
     // Encoder inputs
     // enc 0 - number of clks/attack increment
     // enc 1 - number of clks/decay increment

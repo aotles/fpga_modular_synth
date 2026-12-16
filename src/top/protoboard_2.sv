@@ -26,7 +26,7 @@ module top # (
 localparam int AUDIO_FIFO_DEPTH = 8;
 localparam int NUM_ENCODERS = 2;
 localparam int NUM_FIFOS = 5;
-localparam int NUM_ENC_MUX_OUTPUTS = 10;
+localparam int NUM_ENC_MUX_OUTPUTS = 9;
 
 reg [5:0]  led_counter;
 logic      led_disp_mode;
@@ -58,13 +58,15 @@ logic clk_1ms;
 logic [1:0] clk_1ms_dff;
 logic ms_pulse;
 logic [16:0] ms_counter;
-logic trig_o;
+logic trig_a, trig_r;
+logic fs_pulse;
 
 clk_div #(
 ) clk_div_inst (
     .clk     (sys_clk),
     .rst_n   (sys_rst_n),
-    .clk_1ms (clk_1ms)
+    .clk_1ms (clk_1ms),
+    .fs_pls  (fs_pulse)
 );
 
 genvar i;
@@ -150,7 +152,7 @@ sequencer #(
 ) sequencer_inst (
     .clk        (sys_clk),
     .reset      (!sys_rst_n),
-    .trig       (trig_o),
+    .trig       (trig_a),
     //fifo write interface
     .fifo_wr_en (fifo_wr_en[1]),
     .fifo_wr_data (fifo_wr_data[1]),
@@ -179,16 +181,21 @@ always_ff @(posedge sys_clk or negedge sys_rst_n) begin
         clk_1ms_dff <= 2'b00;
         ms_pulse    <= 1'b0;
         ms_counter  <= 17'd1998;
-        trig_o      <= 1'b0;
+        trig_a      <= 1'b0;
+        trig_r      <= 1'b0;
     end else begin
         clk_1ms_dff <= {clk_1ms_dff[0], clk_1ms};
         ms_pulse    <= 1'b0;
-        trig_o      <= 1'b0;
+        trig_a      <= 1'b0;
+        trig_r      <= 1'b0;
         if (clk_1ms_dff == 2'b01) begin
             ms_pulse <= 1'b1;
             if (ms_counter >= 17'd1000) begin
                 ms_counter <= 17'd0;
-                trig_o     <= 1'b1;
+                trig_a     <= 1'b1;
+            end else if (ms_counter == 17'd500) begin
+                trig_r     <= 1'b1;
+                ms_counter <= ms_counter + 17'd1;
             end else begin
                 ms_counter <= ms_counter + 17'd1;
             end
@@ -201,17 +208,18 @@ envelope_gen #(
 ) envelope_gen_inst (
     .sys_clk    (sys_clk),
     .sys_rst_n  (sys_rst_n),
+    .fs_pulse   (fs_pulse),
 
-    .trig       (trig_o),
-    .ms_pulse   (ms_pulse),
+    .trig_a     (trig_a),
+    .trig_r     (trig_r),
     
-    .enc_up     (mux_enc_up[9:4]),
-    .enc_down   (mux_enc_down[9:4]),
-    .enc_press  (mux_enc_press[9:4]),
+    .enc_up     (mux_enc_up[8:4]),
+    .enc_down   (mux_enc_down[8:4]),
+    .enc_press  (mux_enc_press[8:4]),
 
-    .wr_en         (fifo_wr_en[4]),
-    .wr_data       (fifo_wr_data[4]),
-    .fifo_full     (fifo_full[4])
+    .wr_en      (fifo_wr_en[4]),
+    .wr_data    (fifo_wr_data[4]),
+    .fifo_full  (fifo_full[4])
 );
 
 i2s_tx #(
