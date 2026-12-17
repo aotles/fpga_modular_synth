@@ -102,7 +102,8 @@ pow_2 #(
 );
 
 dds #(
-    .BIT_DEPTH(BIT_DEPTH)
+    .BIT_DEPTH(BIT_DEPTH),
+    .DEFAULT_PHASE_INC(24'd93641)
 ) u_dds_inst (
     .clk               (clk),
     .rst_n             (rst_n),

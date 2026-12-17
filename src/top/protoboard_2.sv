@@ -58,7 +58,7 @@ logic clk_1ms;
 logic [1:0] clk_1ms_dff;
 logic ms_pulse;
 logic [16:0] ms_counter;
-logic trig_a, trig_r;
+logic trig_clk, trig_a, trig_r;
 logic fs_pulse;
 
 clk_div #(
@@ -152,7 +152,9 @@ sequencer #(
 ) sequencer_inst (
     .clk        (sys_clk),
     .reset      (!sys_rst_n),
-    .trig       (trig_a),
+    .clk_trig   (trig_clk),
+    .trig_a     (trig_a),
+    .trig_r     (trig_r),
     //fifo write interface
     .fifo_wr_en (fifo_wr_en[1]),
     .fifo_wr_data (fifo_wr_data[1]),
@@ -181,22 +183,17 @@ always_ff @(posedge sys_clk or negedge sys_rst_n) begin
         clk_1ms_dff <= 2'b00;
         ms_pulse    <= 1'b0;
         ms_counter  <= 17'd1998;
-        trig_a      <= 1'b0;
-        trig_r      <= 1'b0;
+        trig_clk    <= 1'b0;
     end else begin
         clk_1ms_dff <= {clk_1ms_dff[0], clk_1ms};
         ms_pulse    <= 1'b0;
-        trig_a      <= 1'b0;
-        trig_r      <= 1'b0;
         if (clk_1ms_dff == 2'b01) begin
             ms_pulse <= 1'b1;
-            if (ms_counter >= 17'd1000) begin
+            if (ms_counter >= 17'd200) begin
                 ms_counter <= 17'd0;
-                trig_a     <= 1'b1;
-            end else if (ms_counter == 17'd500) begin
-                trig_r     <= 1'b1;
-                ms_counter <= ms_counter + 17'd1;
+                trig_clk   <= 1'b1;
             end else begin
+                trig_clk   <= 1'b0;
                 ms_counter <= ms_counter + 17'd1;
             end
         end

@@ -47,12 +47,12 @@ module envelope_gen # (
 localparam [BIT_DEPTH-1:0] DEFAULT_ATTACK_MAX  = 16'h0FFF; // value of 4095 
 localparam [BIT_DEPTH-1:0] DEFAULT_SUSTAIN_MAX   = 16'h00FF; // value of 255 
 
-//66*4095/27e6 = 0.01 s = 10 ms
-localparam [31:0] DEFAULT_ATTACK_CLK_INCR  = 32'd66; // if we increment volume by 1 every 66 sys clk cycles we get to 0x0FFF in 10ms 
+//66*4095/27e6 = 0.01 s = 5 ms
+localparam [31:0] DEFAULT_ATTACK_CLK_INCR  = 32'd400; // if we increment volume by 1 every 66 sys clk cycles we get to 0x0FFF in 10ms 
 //352*(4095-255)/27e6 = 50ms
-localparam [31:0] DEFAULT_DECAY_CLK_DECR   = 32'd352; // 50 ms 
+localparam [31:0] DEFAULT_DECAY_CLK_DECR   = 32'd400; // 50 ms 
 //5294*(255)/27e6 = 50ms
-localparam [31:0] DEFAULT_RELEASE_CLK_DECR = 32'd5294; 
+localparam [31:0] DEFAULT_RELEASE_CLK_DECR = 32'd10; 
 
 typedef enum logic [3:0] {
     IDLE    = 4'b0000,
